@@ -383,10 +383,10 @@ func (c *Client) getJSON(path string, out any) error {
 
 func (c *Client) do(req *http.Request, auth bool, out any) error {
 	req.Header.Set("Accept", "application/json")
-	// Present as the Bambu network agent; a plain client UA is sometimes rejected.
+	// Present as the Bambu network agent; a plain client UA is sometimes
+	// rejected. No X-BBL-Client-* headers: together with this agent the cloud
+	// answers 403 (seen 2026-12-19), which kept the device list from loading.
 	req.Header.Set("User-Agent", "bambu_network_agent/01.09.05.01")
-	req.Header.Set("X-BBL-Client-Name", "OrcaSlicer")
-	req.Header.Set("X-BBL-Client-Version", "01.09.05.51")
 	if auth {
 		if token := c.AccessToken(); token != "" {
 			req.Header.Set("Authorization", "Bearer "+token)
